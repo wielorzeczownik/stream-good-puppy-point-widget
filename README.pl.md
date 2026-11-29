@@ -56,7 +56,7 @@ Pola komend i nagród przyjmują listę po przecinku, więc `goodpuppy, gp` to d
 
 Punkty na minus mają własny napis i kolory, więc niegrzeczny piesek wygląda inaczej niż grzeczny.
 
-## Napis
+## Znaczniki
 
 Napis na gwieździe i napis z sumą przyjmują:
 
