@@ -1,6 +1,6 @@
 {
   "name": "stream-good-puppy-point-widget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A StreamElements widget for Twitch and YouTube that pops a Good Puppy point star on screen and keeps a running total.",
   "license": "MIT",
   "author": "wielorzeczownik",
