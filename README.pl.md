@@ -22,7 +22,7 @@ Działa ze StreamElements na Twitchu i YouTube.
 
 ## Instalacja
 
-Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/releases/latest):
+Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/releases/latest) albo z [itch.io](https://wielorzeczownik.itch.io/good-puppy-point-widget):
 
 | Plik                                                                                                                                                      | Do czego                                           |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
