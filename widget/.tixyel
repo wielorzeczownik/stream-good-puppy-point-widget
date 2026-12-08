@@ -2,7 +2,7 @@
   "type": "single",
   "name": "good-puppy-point",
   "description": "A free StreamElements browser-source widget for Twitch and YouTube, a customizable Good Puppy point star with a running total.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "config": "../tixyel.config.ts",
   "metadata": {
     "author": "wielorzeczownik",
