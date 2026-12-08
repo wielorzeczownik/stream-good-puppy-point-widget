@@ -1,6 +1,6 @@
 import type { StreamElements } from '@tixyel/streamelements';
 
-import type { CommandPermission, Config, TotalStyle } from '@/types';
+import type { Config, TotalStyle } from '@/types';
 
 const DEFAULT_COMMAND = 'goodpuppy';
 const DEFAULT_REWARD = 'Good Puppy point';
@@ -61,10 +61,11 @@ export function parseFields(
     const parsed = Number(raw[key] ?? fallback);
     return Number.isNaN(parsed) ? fallback : parsed;
   };
-  const starColor = getString('starColor', DEFAULT_STAR_COLOR);
   const multiline = (key: string, fallback: string) =>
     getString(key, fallback).replaceAll(String.raw`\n`, '\n');
+  const starColor = getString('starColor', DEFAULT_STAR_COLOR);
   const textColor = getString('textColor', DEFAULT_TEXT_COLOR);
+  const totalStyle = getString('totalStyle');
   const amount = Math.max(1, Math.round(getNumber('amount', 1)));
   const getMax = (key: string) =>
     Math.max(1, Math.round(getNumber(key, DEFAULT_MAX_AMOUNT)));
@@ -73,9 +74,7 @@ export function parseFields(
     commandNames: parseList(getString('commandName', DEFAULT_COMMAND)),
     enableCommand: isEnabled('enableCommand'),
     commandPermission:
-      getString('commandPermission') === 'everyone'
-        ? 'everyone'
-        : ('moderators' satisfies CommandPermission),
+      getString('commandPermission') === 'everyone' ? 'everyone' : 'moderators',
     enableReward: isEnabled('enableReward'),
     rewards: parseRewards(getString('rewardName', DEFAULT_REWARD), amount),
     enableMinusCommand: isEnabled('enableMinusCommand', false),
@@ -111,8 +110,8 @@ export function parseFields(
       getNumber('totalFontSize', DEFAULT_TOTAL_FONT_SIZE)
     ),
     totalTextColor: getString('totalTextColor'),
-    totalStyle: (TOTAL_STYLES.has(getString('totalStyle'))
-      ? getString('totalStyle')
+    totalStyle: (TOTAL_STYLES.has(totalStyle)
+      ? totalStyle
       : 'pill') as TotalStyle,
     totalStyleColor: getString('totalStyleColor'),
     fontFamily: getString('fontFamily', DEFAULT_FONT),

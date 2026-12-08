@@ -10,10 +10,15 @@ const logger = new Tixyel.modules.useLogger();
 
 const POP = [0.34, 1.56, 0.64, 1] as const; // back-out, overshoots then settles
 const SMALL_STAR_DELAY = 0.12;
+// a null keyframe makes Motion start from the element's current value
+const CURRENT = null; // eslint-disable-line unicorn/no-null
 
 // how often the wobble noise re-rolls, a hand-drawn line "boiling"
 const BOIL_INTERVAL_MS = 140;
 const BOIL_SEEDS = 4;
+
+const wait = (seconds: number) =>
+  new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
 const byId = <T extends HTMLElement | SVGElement>(id: string) =>
   document.getElementById(id) as T | null;
@@ -29,7 +34,7 @@ class Star {
   private readonly smallBottom = byId<SVGSVGElement>('star-small-bottom');
 
   private readonly queue = new Tixyel.modules.useQueue<PointEvent>({
-    processor: async ({ value }) => await this.play(value),
+    processor: ({ value }) => this.play(value),
   });
 
   constructor(private readonly config: Config) {
@@ -160,9 +165,7 @@ class Star {
         : { scaleX: [1, 1.03, 1], scaleY: [1, 1.03, 1] },
       { duration: 1.4, repeat: Infinity }
     );
-    await new Promise((resolve) =>
-      setTimeout(resolve, config.holdDuration * 1000)
-    );
+    await wait(config.holdDuration);
     for (const control of [...twinkle, breathe]) control.stop();
 
     await animate([
@@ -179,10 +182,11 @@ class Star {
       ],
       [
         main,
-        // scaleX/scaleY like the entry, a leftover `scale: 0` would hide the next star
+        // scaleX/scaleY like the entry, a leftover `scale: 0` would hide the next star.
+        // CURRENT picks up wherever the breathe loop stopped, no snap back to 1
         {
-          scaleX: [1, 1.08, 0],
-          scaleY: [1, 1.08, 0],
+          scaleX: [CURRENT, 1.08, 0],
+          scaleY: [CURRENT, 1.08, 0],
           rotate: 20,
           opacity: [1, 1, 0],
         },
@@ -207,9 +211,7 @@ class Star {
     total.hidden = false;
     stage.style.visibility = 'visible';
     await animate(total, { opacity: [0, 1], y: [12, 0] }, { duration: 0.3 });
-    await new Promise((resolve) =>
-      setTimeout(resolve, config.holdDuration * 1000)
-    );
+    await wait(config.holdDuration);
     await animate(total, { opacity: 0 }, { duration: 0.2 });
     stage.style.visibility = 'hidden';
   }

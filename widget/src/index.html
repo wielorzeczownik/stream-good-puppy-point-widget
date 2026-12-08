@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -64,19 +64,38 @@
       <div class="development-panel__header">Dev Panel - Good Puppy Point</div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Text (\n = new line)</div>
-        <input id="development-star-text" type="text" spellcheck="false" />
-        <input id="development-total-text" type="text" spellcheck="false" />
+        <div class="development-panel__section-title">
+          Text <span class="development-panel__hint">\n = new line</span>
+        </div>
+        <label>
+          Star
+          <input id="development-star-text" type="text" spellcheck="false" />
+        </label>
+        <label>
+          Total
+          <input id="development-total-text" type="text" spellcheck="false" />
+        </label>
       </div>
 
       <div class="development-panel__section">
         <div class="development-panel__section-title">Colors</div>
-        <input id="development-star-color" type="color" />
-        <input id="development-text-color" type="color" />
+        <label>
+          Star
+          <input id="development-star-color" type="color" />
+        </label>
+        <label>
+          Text
+          <input id="development-text-color" type="color" />
+        </label>
       </div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">Custom image URL</div>
+        <label
+          class="development-panel__section-title"
+          for="development-image-url"
+        >
+          Custom image URL
+        </label>
         <input id="development-image-url" type="text" spellcheck="false" />
       </div>
 
