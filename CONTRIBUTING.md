@@ -27,8 +27,6 @@ npm run typecheck
 npm test
 npm run build
 
-shfmt --diff scripts/
-shellcheck scripts/*.sh
 actionlint
 markdownlint-cli2 "**/*.md" '!node_modules/**' '!CHANGELOG.md'
 ```
