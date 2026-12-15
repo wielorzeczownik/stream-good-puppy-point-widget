@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/compare/v0.1.2...v0.1.3) (2026-12-14)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#30](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/issues/30)) ([38cd462](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/commit/38cd462bf516d140b850c33de163c854dd15da2b))
+* **deps:** update dependency motion to v15 ([#29](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/issues/29)) ([54dbf6e](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/commit/54dbf6e0a502aa97ebd3e2bbe62ae8780efbd71a))
+
 ## [0.1.2](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/compare/v0.1.1...v0.1.2) (2026-12-08)
 
 ### Fixed
