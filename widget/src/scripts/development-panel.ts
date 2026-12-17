@@ -52,8 +52,8 @@ function bindInput(
   initial: string,
   onChange: (value: string) => void
 ): void {
-  const input = document.getElementById(id) as HTMLInputElement | null;
-  if (!input) return;
+  const input = document.getElementById(id);
+  if (!(input instanceof HTMLInputElement)) return;
   input.value = initial;
   input.addEventListener('input', () => {
     onChange(input.value);
