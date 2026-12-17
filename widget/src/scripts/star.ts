@@ -21,7 +21,7 @@ const wait = (seconds: number) =>
   new Promise((resolve) => setTimeout(resolve, seconds * 1000));
 
 const byId = <T extends HTMLElement | SVGElement>(id: string) =>
-  document.getElementById(id) as T | null;
+  (document.getElementById(id) ?? undefined) as T | undefined;
 
 class Star {
   private readonly stage = byId<HTMLDivElement>('stage');
