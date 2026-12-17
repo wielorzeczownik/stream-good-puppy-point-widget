@@ -133,9 +133,6 @@ export default defineConfig({
           flexbox: true,
           overrideBrowserslist: ['Chrome 127'],
         },
-        cssnano: {
-          preset: 'default',
-        },
       },
       html: {
         removeComments: true,
