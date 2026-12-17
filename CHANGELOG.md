@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/compare/v0.1.3...v0.1.4) (2026-12-17)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#40](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/issues/40)) ([8dd6b0e](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/commit/8dd6b0ea1531d024c683fe68f8e83895a64327b4))
+* **deps:** update dependency @tixyel/streamelements to v7.15.1 ([#35](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/issues/35)) ([9d7c106](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/commit/9d7c106348825942647fdc37b3b2a9309a656063))
+
 ## [0.1.3](https://github.com/wielorzeczownik/stream-good-puppy-point-widget/compare/v0.1.2...v0.1.3) (2026-12-14)
 
 
