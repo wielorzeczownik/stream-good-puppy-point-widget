@@ -9,7 +9,7 @@
   },
   "widgetVersion": {
     "type": "hidden",
-    "value": "0.1.4"
+    "value": "0.1.5"
   },
   "btnTestAnimation": {
     "type": "button",
